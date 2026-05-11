@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf9f6;
+  --foreground: #1a1a1a;
+  --muted: #6b6b6b;
+  --accent: #b8845f;
+  --border: #e5e2db;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f0f0e;
+    --foreground: #ededeb;
+    --muted: #999;
+    --accent: #d4a574;
+    --border: #2a2a28;
+  }
+}
+
+html, body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-feature-settings: "ss01", "kern";
+}
+
+.font-sans-ui {
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
