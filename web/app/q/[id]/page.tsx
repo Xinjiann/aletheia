@@ -11,12 +11,24 @@ async function fetchQuery(id: string) {
 export default async function QueryPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const data = await fetchQuery(id);
+
   if (!data) {
     return (
-      <main className="mx-auto max-w-2xl px-6 py-32 text-center">
-        <p>Query not found.</p>
+      <main className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+        <p className="font-sans-ui mb-3 text-xs uppercase tracking-widest" style={{ color: "var(--muted)" }}>
+          404
+        </p>
+        <p className="mb-6 text-2xl">Query not found.</p>
+        <a
+          href="/"
+          className="font-sans-ui text-sm transition-opacity hover:opacity-60"
+          style={{ color: "var(--accent)" }}
+        >
+          ← Back to Aletheia
+        </a>
       </main>
     );
   }
+
   return <StreamView queryId={id} question={data.question} />;
 }
